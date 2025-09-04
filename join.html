@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join TechSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="tech images/log2.jpg" alt="TechSphere Logo">
+                </a>
+                 <span style="font-weight: bold; font-size: 1.9rem; margin-left: 7px; color:blue;">TechSphere</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="join.html">Join Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin_login.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <h1 class="section-title">Want to Join TechSphere?</h1>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 40px auto;">We're always looking for passionate and talented individuals to join our growing community. If you're eager to collaborate on exciting projects, learn new skills, and make an impact, we'd love to hear from you!</p>
+
+                <div class="form-container">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="skillset">Skillset / Tech stack</label>
+                            <input type="text" id="skillset" name="skillset" placeholder="e.g., React, Python, UI/UX, Data Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whyJoin">Why you want to join TechSphere</label>
+                            <textarea id="whyJoin" name="whyJoin" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Submit Application</button>
+                    </form>
+                </div>
+
+                <h2 style="text-align: center; margin-top: 60px;">Frequently Asked Questions (FAQ)</h2>
+                <div class="faq-section" style="max-width: 800px; margin: 0 auto;">
+                    <details style="background-color: var(--background-white); padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <summary style="font-weight: bold; cursor: pointer; color: var(--primary-color);">What kind of commitment is expected?</summary>
+                        <p style="padding-top: 10px;">Our members are expected to contribute actively to projects based on their availability. While there's no strict hourly requirement, consistent engagement ensures project progress and personal growth.</p>
+                    </details>
+                    <details style="background-color: var(--background-white); padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <summary style="font-weight: bold; cursor: pointer; color: var(--primary-color);">Do I need prior experience?</summary>
+                        <p style="padding-top: 10px;">Not necessarily! We welcome individuals from all skill levels. We value enthusiasm and a willingness to learn. Many of our projects are designed to help members gain experience.</p>
+                    </details>
+                    <details style="background-color: var(--background-white); padding: 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <summary style="font-weight: bold; cursor: pointer; color: var(--primary-color);">What is the application process like?</summary>
+                        <p style="padding-top: 10px;">
+                            1. Submit your application via the form above.<br>
+                            2. Application review by our team.<br>
+                            3. Short interview (virtual or in-person).<br>
+                            4. Decision and onboarding if successful.
+                        </p>
+                    </details>
+                </div>
+
+                <h2 style="text-align: center; margin-top: 60px;">Current Open Roles</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="background-color: var(--background-white); padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <h3 style="margin-top: 0; color: var(--accent-color);">Front-End Web Developer</h3>
+                        <p>We are seeking a passionate front-end developer to help build responsive and interactive user interfaces for our web projects. Proficiency in HTML, CSS, and JavaScript is required. Experience with React or Vue is a plus.</p>
+                        <a href="mailto:careers@techsphere.org?subject=Application%20for%20Front-End%20Developer" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">Apply Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                     <div style="background-color: var(--background-white); padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <h3 style="margin-top: 0; color: var(--accent-color);">AI/ML Engineer</h3>
+                        <p>Join our AI team to develop and deploy machine learning models for various applications. Strong background in Python, TensorFlow/PyTorch, and data science fundamentals is preferred.</p>
+                        <a href="mailto:careers@techsphere.org?subject=Application%20for%20AI/ML%20Engineer" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">Apply Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 TechSphere. All rights reserved.</p>
+            <div class="social-media">
+                <a href="https://linkedin.com/techsphere" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/techsphere" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://instagram.com/techsphere" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>Email: info@techsphere.org</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

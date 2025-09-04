@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSphere - Our Projects</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="tech images/log2.jpg" alt="TechSphere Logo">
+                </a>
+                 <span style="font-weight: bold; font-size: 1.9rem; margin-left: 7px; color:blue;">TechSphere</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="join.html">Join Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin_login.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <h1 class="section-title">Our Projects</h1>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 40px auto;">Explore the innovative work and diverse portfolio developed by the TechSphere team. Each project represents our commitment to learning, collaboration, and impactful solutions.</p>
+
+                <div class="filter-sort-container">
+                    <label for="projectFilter">Filter by Type:</label>
+                    <select id="projectFilter">
+                        <option value="all">All</option>
+                        <option value="web">Web Development</option>
+                        <option value="ai">AI/Machine Learning</option>
+                        <option value="mobile">Mobile App</option>
+                        <option value="data">Data Science</option>
+                        <option value="game">Game Development</option>
+                    </select>
+                    <input type="text" id="projectSearch" placeholder="Search projects...">
+                </div>
+
+                <div class="project-grid">
+                    <div class="project-card" data-type="web">
+                        <img src="tech images/img18.jpg" alt="Project 1 Image">
+                        <div class="project-card-content">
+                            <h3>Community Hub Platform</h3>
+                            <p>A social networking platform for local communities to connect and share events.</p>
+                            <div class="tech-stack">
+                                <span>React</span><span>Node.js</span><span>MongoDB</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/techsphere/community-hub" target="_blank">GitHub</a>
+                                <a href="https://demo.communityhub.org" target="_blank">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-type="ai">
+                        <img src="tech images/img23.jpg" alt="Project 2 Image">
+                        <div class="project-card-content">
+                            <h3>Predictive Analytics Dashboard</h3>
+                            <p>An AI-powered dashboard for predicting market trends based on real-time data.</p>
+                            <div class="tech-stack">
+                                <span>Python</span><span>TensorFlow</span><span>Tableau</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/techsphere/ai-dashboard" target="_blank">GitHub</a>
+                                <a href="#" target="_blank">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-type="mobile">
+                        <img src="tech images/img22.jpg" alt="Project 3 Image">
+                        <div class="project-card-content">
+                            <h3>EcoTracker Mobile App</h3>
+                            <p>A mobile application designed to help users track and reduce their carbon footprint.</p>
+                            <div class="tech-stack">
+                                <span>React Native</span><span>Firebase</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/techsphere/ecotracker-app" target="_blank">GitHub</a>
+                                <a href="#" target="_blank">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="project-card" data-type="data">
+                        <img src="tech images/img20.png" alt="Project 4 Image">
+                        <div class="project-card-content">
+                            <h3>Healthcare Data Analysis Portal</h3>
+                            <p>A web portal for visualizing and analyzing anonymized healthcare datasets.</p>
+                            <div class="tech-stack">
+                                <span>Python</span><span>Pandas</span><span>Dash</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" target="_blank">GitHub</a>
+                                <a href="#" target="_blank">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-type="game">
+                        <img src="tech images/img21.jpg" alt="Project 5 Image">
+                        <div class="project-card-content">
+                            <h3>2D Retro Platformer Game</h3>
+                            <p>A classic-style 2D platformer built with modern web technologies.</p>
+                            <div class="tech-stack">
+                                <span>JavaScript</span><span>Phaser.js</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" target="_blank">GitHub</a>
+                                <a href="#" target="_blank">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card" data-type="game">
+    <img src="tech images/img21.jpg" alt="Project 5 Image">
+    <div class="project-card-content">
+        <h3>2D Retro Platformer Game</h3>
+        <p>A classic-style 2D platformer built with modern web technologies.</p>
+        <div class="tech-stack">
+            <span>JavaScript</span><span>Phaser.js</span>
+        </div>
+        <div class="project-links">
+            <a href="#" target="_blank">GitHub</a>
+            <a href="#" target="_blank">Live Demo</a>
+        </div>
+    </div>
+</div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 TechSphere. All rights reserved.</p>
+            <div class="social-media">
+                <a href="https://linkedin.com/techsphere" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/techsphere" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://instagram.com/techsphere" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>Email: info@techsphere.org</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

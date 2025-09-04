@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About TechSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="about-hero-bg">
+        <img src="tech images/img8.jpg" class="about-bg-img active" alt="">
+        <img src="tech images/img12.jpg" class="about-bg-img" alt="">
+        <img src="tech images/img9.jpg" class="about-bg-img" alt="">
+        <img src="tech images/img10.jpg" class="about-bg-img" alt="">
+        <img src="tech images/img11.jpg" class="about-bg-img" alt="">
+    </div>
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="tech images/log2.jpg" alt="TechSphere Logo">
+                </a>
+                 <span style="font-weight: bold; font-size: 1.9rem; margin-left: 7px; color:blue;">TechSphere</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="join.html">Join Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin_login.html">Admin </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <h1 class="section-title">About TechSphere</h1>
+                <p>TechSphere exists to empower the next generation of technologists, providing a dynamic platform for collaboration, learning, and impactful project development. We believe in the power of collective intelligence to drive innovation and solve complex challenges.</p>
+
+                <div class="mission-vision">
+                    <div>
+                        <h3>Our Mission</h3>
+                        <p>To foster a vibrant community where aspiring and experienced tech enthusiasts can unite, innovate, and develop cutting-edge solutions that contribute positively to society.</p>
+                    </div>
+                    <div>
+                        <h3>Our Vision</h3>
+                        <p>To be a leading hub for technological collaboration and innovation, recognized for nurturing talent and creating impactful solutions that address global challenges.</p>
+                    </div>
+                </div>
+
+                <h2>The Team Story</h2>
+                <p>TechSphere was founded in [Year] by a small group of passionate students/professionals who shared a common vision: to bridge the gap between academic knowledge and real-world application. Frustrated by the lack of collaborative project opportunities, they decided to create a space where individuals could gain practical experience, share ideas, and build a portfolio of impactful work. Since then, TechSphere has grown into a thriving community, constantly evolving to meet the demands of the ever-changing tech landscape.</p>
+                <p>Our primary goals include:</p>
+                <ul>
+                    <li>Providing hands-on experience in various tech domains.</li>
+                    <li>Fostering a culture of continuous learning and knowledge sharing.</li>
+                    <li>Building a strong network of talented individuals.</li>
+                    <li>Developing innovative projects that create real-world value.</li>
+                </ul>
+
+                <h2>Milestones & Achievements</h2>
+                <ul>
+                    <li>**[Year]**: Launched our first major open-source project, [Project Name].</li>
+                    <li>**[Year]**: Grew our community to over [Number] active members.</li>
+                    <li>**[Year]**: Participated in/won [Competition Name] innovation challenge.</li>
+                    <li>**[Year]**: Successfully deployed [Number] projects impacting [specific area].</li>
+                    <li>**[Year]**: Established partnerships with [Organization/Company Name].</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 TechSphere. All rights reserved.</p>
+            <div class="social-media">
+                <a href="https://linkedin.com/techsphere" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/techsphere" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://instagram.com/techsphere" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/+256775439092" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>Email: info@techsphere.org</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+const aboutBgImgs = document.querySelectorAll('.about-bg-img');
+let aboutBgCurrent = 0;
+setInterval(() => {
+    aboutBgImgs[aboutBgCurrent].classList.remove('active');
+    aboutBgCurrent = (aboutBgCurrent + 1) % aboutBgImgs.length;
+    aboutBgImgs[aboutBgCurrent].classList.add('active');
+}, 2000); // Change image every 9 seconds
+</script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+/* =========================
+   Color Palette & Variables
+   ========================= */
+:root {
+    --primary-color: #4A148C; /* Deep Purple */
+    /* Alternative primary: #1A237E; /* Deep Blue */
+    --accent-color: #00FF00; /* Neon Green */
+    /* Alternative accent: #FF6F00; /* Bright Orange */
+    --background-light: #F5F5F5; /* Light Gray */
+    --background-white: #FFFFFF;
+    --text-dark: #333333;
+    --text-light: #F9F9F9;
+}
+
+/* =========================
+   Fonts & Headings
+   ========================= */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif; /* Heading Font */
+    color: var(--primary-color);
+}
+
+/* =========================
+   Body & Layout
+   ========================= */
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    padding-top: 70px;   /* Adjust based on your header height */
+    padding-bottom: 60px; /* Adjust based on your footer height */
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* Hide call-to-action buttons if present */
+.cta-buttons {
+    display: none;
+}
+
+/* Make each page fill the viewport and not scroll if content is short */
+html, body {
+    height: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Container for page content */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =========================
+   Header & Navigation
+   ========================= */
+header {
+    background: rgba(34, 40, 49, 0.95); /* Deep blue/gray with slight transparency */
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px; /* Adjust based on your design */
+    z-index: 100;
+}
+
+/* Navigation Bar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Desktop navigation links */
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff !important;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #00adb5 !important;
+}
+
+/* Hamburger menu hidden on desktop */
+.menu-toggle {
+    display: none;
+}
+
+/* =========================
+   Responsive Navigation
+   ========================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        position: static;
+        flex-direction: column;
+        width: 100%;
+        display: none;
+        background: rgba(34, 40, 49, 0.98);
+        padding: 20px 0;
+        right: 0;
+        top: 60px;
+        transform: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+        position: absolute;
+        right: 0;
+        top: 60px;
+        width: 100vw;
+        z-index: 999;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        font-size: 2em;
+        color: #fff;
+        cursor: pointer;
+        margin-left: auto;
+    }
+}
+
+/* Hide nav links and show hamburger on small screens */
+@media (max-width: 900px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: rgba(34, 40, 49, 0.98);
+        position: absolute;
+        top: 70px; /* height of header */
+        right: 0;
+        width: 100vw;
+        padding: 20px 0;
+        z-index: 999;
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+        font-size: 2em;
+        color: #fff;
+        margin-left: auto;
+    }
+}
+
+/* Show nav links and hide hamburger on desktop */
+@media (min-width: 901px) {
+    .nav-links {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        background: none;
+        width: auto;
+        padding: 0;
+    }
+    .menu-toggle {
+        display: none;
+    }
+}
+
+/* =========================
+   Hero Section & Slider
+   ========================= */
+.hero {
+    /* Remove this line: */
+    /* background-image: url('../tech images/img8.jpg'); */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh; /* Make hero cover the whole screen */
+    width: 100vw;      /* Ensure it stretches full width */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff; /* Ensure text is readable */
+    text-align: center;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    flex-direction: column; /* Ensure vertical centering */
+    transition: background-image 1s linear;
+    overflow: hidden; /* Hide overflow for slider animation */
+}
+
+/* Container for hero slider images */
+.hero-images {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Each hero image for slider */
+.hero-img {
+    position: absolute;
+    top: 0; left: 100%;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: left 1s cubic-bezier(.77,0,.18,1), opacity 0.7s;
+    z-index: 1;
+}
+
+/* Active hero image (visible) */
+.hero-img.active {
+    left: 0;
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Slide out to left animation */
+.hero-img.slide-out-left {
+    left: -100%;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Slide in from right animation */
+.hero-img.slide-in-right {
+    left: 0;
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Slide out to right animation */
+.hero-img.slide-out-right {
+    left: 100%;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Slide in from left animation */
+.hero-img.slide-in-left {
+    left: 0;
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Hero content (text/buttons) */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Hero heading */
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+/* Hero paragraph */
+.hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* Call-to-action buttons in hero */
+.cta-buttons .btn {
+    display: inline-block;
+    background-color: var(--accent-color); /* Call-to-action buttons */
+    color: var(--text-dark);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 0 10px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.cta-buttons .btn:hover {
+    background-color: darken(var(--accent-color), 10%); /* Simple darken effect */
+}
+
+/* =========================
+   General Sections
+   ========================= */
+section {
+    padding: 60px 0;
+}
+
+section:nth-of-type(even) {
+    background-color: var(--background-white);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5em;
+}
+
+/* =========================
+   Footer Styles
+   ========================= */
+footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 0px 0px;
+    font-size: 0.9em;
+    padding-bottom: 30px; 
+    border-radius: 0px 0px 10px 10px; /* Rounded corners at the bottom */
+    /* Remove or comment out the fixed positioning */
+    /* position: fixed;
+    bottom: 0;
+    left: 0; */
+    width: 100%;
+    z-index: 100;
+    height: 150px; /* Optional: keep or adjust as needed */
+}
+
+footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+footer .social-media {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+footer .social-media a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+}
+
+.social-media a {
+    color: var(--text-light);
+    margin: 0 10px;
+    font-size: 1.5em;
+    text-decoration: none;
+}
+
+/* =========================
+   Utility Classes for Forms
+   ========================= */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Include padding in width */
+    font-family: 'Roboto', sans-serif;
+    font-size: 1em;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Submit button for forms */
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: darken(var(--primary-color), 10%);
+}
+
+/* =========================
+   Project Cards
+   ========================= */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background-color: var(--background-white);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.project-card-content {
+    padding: 20px;
+}
+
+.project-card h3 {
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.project-card p {
+    font-size: 0.95em;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Tech stack tags in project cards */
+.tech-stack span {
+    display: inline-block;
+    background-color: var(--background-light);
+    color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.project-links a {
+    display: inline-block;
+    margin-right: 15px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.project-links a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   Member Cards
+   ========================= */
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.member-card {
+    background-color: var(--background-white);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 25px;
+    transition: transform 0.3s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+}
+
+.member-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--accent-color);
+}
+
+.member-card h3 {
+    margin-bottom: 5px;
+    font-size: 1.4em;
+}
+
+.member-card p.role {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.member-card p.skills {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.member-social a {
+    color: var(--primary-color);
+    margin: 0 8px;
+    font-size: 1.3em;
+    transition: color 0.3s ease;
+}
+
+.member-social a:hover {
+    color: var(--accent-color);
+}
+
+/* =========================
+   General Layout for Internal Pages
+   ========================= */
+.content-section {
+    padding: 60px 0;
+    text-align: left;
+}
+
+.content-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.2em;
+}
+
+.content-section h3 {
+    color: #ffd369; /* Another accent for subheadings */
+}
+
+.content-section p, .content-section ul {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+}
+
+/* =========================
+   About Us Specific Styles
+   ========================= */
+.mission-vision {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.mission-vision div {
+    flex: 1;
+    min-width: 300px;
+    background-color: var(--background-white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.mission-vision h3 {
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   Join Us & Contact Page
+   ========================= */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--background-white);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.contact-info {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.contact-info p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.contact-social-icons {
+    margin-top: 20px;
+}
+
+.contact-social-icons a {
+    color: var(--primary-color);
+    margin: 0 15px;
+    font-size: 2em;
+    transition: color 0.3s ease;
+}
+
+.contact-social-icons a:hover {
+    color: var(--accent-color);
+}
+
+/* =========================
+   Project Filter/Sort
+   ========================= */
+.filter-sort-container {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.filter-sort-container select,
+.filter-sort-container input[type="text"] {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 0 10px;
+    font-size: 1em;
+}
+
+/* =========================
+   Simple Mobile Menu
+   ========================= */
+.menu-toggle {
+    display: none; /* Hidden on desktop */
+    font-size: 2em;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* =========================
+   Location Section
+   ========================= */
+.location-title {
+    margin-top: 40px;
+}
+
+.location-map {
+    width: 100%;
+    height: 300px;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.location-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* =========================
+   Admin Login Modal Styles
+   ========================= */
+.admin-login-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    padding: 10px 20px;
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 10% auto;
+    padding: 30px 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 350px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+}
+
+/* =========================
+   Logo Styles
+   ========================= */
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+    width: 200px; /* Adjust as needed */
+}
+
+.logo img {
+    height: 50px; /* Adjust as needed */
+    width: auto;
+    display: block;
+    border-radius: 10px 10px 10px 10px; /* Rounded corners at the bottom */
+}
+
+/* =========================
+   Responsive Adjustments
+   ========================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        display: none; /* Hidden by default for mobile menu */
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+    }
+
+    .menu-toggle {
+        display: block; /* Show hamburger icon on mobile */
+        align-self: flex-end;
+    }
+
+    .hero {
+        padding: 80px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.2em;
+    }
+
+    .hero p {
+        font-size: 1em;
+    }
+
+    .cta-buttons .btn {
+        display: block;
+        margin: 10px auto;
+        width: 80%;
+    }
+
+    .project-grid, .members-grid, .mission-vision {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-sort-container select,
+    .filter-sort-container input[type="text"] {
+        display: block;
+        margin: 15px auto;
+        width: 80%;
+    }
+}
+
+/* =========================
+   Hero Arrow Buttons
+   ========================= */
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(0,0,0,0.18);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    opacity: 0.95;
+    outline: none;
+    border: 2px solid rgba(255,255,255,0.15);
+}
+
+.hero-arrow.left {
+    left: 24px;
+}
+
+.hero-arrow.right {
+    right: 24px;
+}
+
+.hero-arrow:hover, .hero-arrow:focus {
+    background: rgba(0,0,0,0.32);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+    transform: translateY(-50%) scale(1.08);
+    color: #fff;
+}
+
+/* =========================
+   Animated background images for about.html
+   ========================= */
+.about-hero-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.about-bg-img {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s;
+    z-index: -1;
+}
+
+.about-bg-img.active {
+    opacity: 1;
+    z-index: -1;
+}
+
+/* Make main content sections stand out over background - lighter version */
+.content-section, .container {
+    background: rgba(255, 255, 255, 0.70); /* Lighter semi-transparent background */
+    color: #222; /* Darker text for contrast on light bg */
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    padding: 32px 24px;
+    margin-bottom: 40px;
+}
+
+/* Section titles: bold and bright */
+.section-title, .content-section h2, .content-section h1 {
+    color: #00adb5; /* Accent color for headings */
+    text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* Paragraphs and list items: readable and crisp */
+.content-section p,
+.content-section ul,
+.content-section li {
+    color: #222;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    font-size: 1.1em;
+    line-height: 1.7;
+}
+
+/* Mission/Vision boxes: slightly lighter background */
+.mission-vision div {
+    background: rgba(245, 245, 245, 0.92);
+    color: #222;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
